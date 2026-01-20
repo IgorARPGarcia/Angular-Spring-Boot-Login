@@ -1,0 +1,2 @@
+ng serve -o - para inicializar o projeto e abrir automaticamente a pagina
+ng g (generate) c (component) <nome-do-componente> - para criar um novo componente

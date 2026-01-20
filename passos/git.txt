@@ -1,0 +1,5 @@
+git init - inicializa o git na pasta do projeto
+git remote add origin https://github.com/IgorARPGarcia/Angular-Spring-Boot-Login.git -> adiciona o link do repositorio
+git add . -> . adiciona todas as mudanças
+git commit -m "< mensagem >" -> salva as mudanças e adiciona uma mensagem
+git push origin master -> sobe as mudanças para o repositorio

@@ -1,0 +1,25 @@
+<main class="flex w-full h-full justify-center items-center">
+  <section class="flex justify-center items-center w-full h-full formSection ">
+    <div class="flex flex-col items-center w-90 h-120 mainFormDiv bg-blue-200 place-content-between rounded-l-lg">
+      <div class="titleAndLogo flex justify-center items-center mt-10">
+        <img src="" alt="" class="logo">
+        <h1 class="title">IARPG</h1>
+      </div>
+      <h1 class="flex justify-center">Login into your account</h1>
+      <div class="formsDiv flex flex-col justify-center">
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="formSec flex flex-col">
+          <label for="email" class="">Your Email</label>
+          <input id="email "type="email" class="emailInput flex justify-center w-70 h-10 bg-white pl-2 rounded-md outline-none mt-2 mb-2" formControlName="email" placeholder="Email">
+          <label for="password" class="">Your Password</label>
+          <input id="password" type="password" class="passwordInput flex justify-center w-70 h-10 bg-white pl-2 rounded-md outline-none mt-2 mb-2" formControlName="password" placeholder="Password">
+          <button type="submit" class="loginButton bg-blue-500 w-40 h-10 mt-3 rounded-md cursor-pointer place-self-center">Login</button>
+        </form>
+      </div>
+      <p class="orP">Or</p>
+      <button type="button" class="signUpButton bg-blue-500 w-40 h-10 mb-10 rounded-md cursor-pointer" routerLink="/signUp">Sign Up</button>
+    </div>
+  </section>
+  <section class="imageSection">
+    <div class="flex w-120 h-120 imageDiv bg-red-200 rounded-r-lg"></div>
+  </section>
+</main>

@@ -1,0 +1,3 @@
+ng new <nome-do-projeto> - para criar o projeto angular
+npm start - para inicializar o projeto pelo node
+
