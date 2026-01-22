@@ -1,46 +1,38 @@
-<main class="flex w-full h-full justify-center items-center">
-  <section class="flex justify-center items-center w-full h-full formSection ">
-    <div class="flex flex-col items-center w-90 h-120 mainFormDiv bg-blue-200 place-content-between rounded-l-lg">
-      <div class="titleAndLogo flex justify-center items-center mt-10">
-        <img src="" alt="" class="logo">
-        <h1 class="title">IARPG</h1>
+<div class="flex flex-col items-center w-90 h-120 mainFormDiv bg-blue-200 place-content-between rounded-r-lg">
+  <div class="titleAndLogo flex justify-center items-center mt-10">
+    <img src="" alt="" class="logo">
+    <h1 class="title">IARPG</h1>
+  </div>
+  <h1 class="flex justify-center">Create your account</h1>
+  <div class="formsDiv flex flex-col justify-center">
+    <form [formGroup]="signUpForm" (ngSubmit)="onSubmit()" action="" class="signUpForm flex flex-col">
+      <div class="emailDiv relative">
+        <label for="email" class="">Your Email</label>
+        <input (focusin)="showEmailRules=true" (focusout)="showEmailRules=false" id="email" type="email" class="emailInput flex justify-center w-70 h-10 bg-white pl-2 rounded-md outline-none" placeholder="Email" formControlName="email">
+        <div class="validatorsDiv flex bg-sky-400 w-full h-15 absolute z-10 flex-col justify-center rounded-b-lg" *ngIf="showEmailRules && email?.invalid">
+          <p id="requiredPass" *ngIf="email?.hasError('required')" class="requiredPass ml-5">Required</p>
+          <p class="minLenghtPass ml-5" *ngIf="email?.hasError('email')">Invalid format</p>
+        </div>
       </div>
-      <h1 class="flex justify-center">Create your account</h1>
-      <div class="formsDiv flex flex-col justify-center">
-        <form [formGroup]="signUpForm" (ngSubmit)="onSubmit()" action="" class="signUpForm flex flex-col">
-          <div class="emailDiv relative">
-            <label for="email" class="">Your Email</label>
-            <input (focusin)="showEmailRules=true" (focusout)="showEmailRules=false" id="email" type="email" class="emailInput flex justify-center w-70 h-10 bg-white pl-2 rounded-md outline-none" placeholder="Email" formControlName="email">
-            <div class="validatorsDiv flex bg-sky-400 w-full h-15 absolute z-10 flex-col justify-center rounded-b-lg" *ngIf="showEmailRules && email?.invalid">
-              <p id="requiredPass" *ngIf="email?.hasError('required')" class="requiredPass ml-5">Required</p>
-              <p class="minLenghtPass ml-5" *ngIf="email?.hasError('email')">Invalid format</p>
-            </div>
-          </div>
-          <div class="passwordDiv relative">
-            <label for="password" class="">Your Password</label>
-            <input (focusin)="showPasswordRules=true" (focusout)="showPasswordRules=false" id="password" type="password" class="passwordInput flex justify-center w-70 h-10 bg-white pl-2 rounded-md outline-none" placeholder="Password" formControlName="password">
-            <div class="validatorsDiv flex bg-sky-400 w-full h-15 absolute flex-col justify-center rounded-b-lg" *ngIf="showPasswordRules && password?.invalid">
-              <p id="requiredPass" *ngIf="password?.hasError('required')" class="requiredPass ml-5">Required</p>
-              <p class="minLenghtPass ml-5" *ngIf="password?.hasError('minlength')">Min 8</p>
-              <p class="maxLenghtPass ml-5" *ngIf="password?.hasError('maxlength')">Max 16</p>
-            </div>
-          </div>
-          <div class="confirmPassDiv">
-            <label for="confirmPassword" class="">Confirm your Password</label>
-            <input (focusin)="showConfirmPassRules=true" (focusout)="showConfirmPassRules=false" id="confirmPassword" type="password" class="confirmPasswordInput flex justify-center w-70 h-10 bg-white pl-2 rounded-md outline-none" placeholder="Password" formControlName="confirmPassword">
-            <div class="validatorsDiv flex bg-sky-400 w-70 h-15 absolute flex-col justify-center rounded-b-lg" *ngIf="showConfirmPassRules && (confirmPassword?.invalid || signUpForm.hasError('passwordMisMatch'))">
-              <p id="requiredPass" *ngIf="confirmPassword?.hasError('required')" class="requiredPass ml-5">Required</p>
-              <p class="equalPass ml-5" *ngIf="signUpForm.hasError('passwordMisMatch')">Password must be equal</p>
-            </div>
-          </div>
-          <button type="submit" class="signUpButton bg-blue-500 w-40 h-10 mt-3 rounded-md cursor-pointer place-self-center">Sign Up</button>
-        </form>
+      <div class="passwordDiv relative">
+        <label for="password" class="">Your Password</label>
+        <input (focusin)="showPasswordRules=true" (focusout)="showPasswordRules=false" id="password" type="password" class="passwordInput flex justify-center w-70 h-10 bg-white pl-2 rounded-md outline-none" placeholder="Password" formControlName="password">
+        <div class="validatorsDiv flex bg-sky-400 w-full h-15 absolute flex-col justify-center rounded-b-lg" *ngIf="showPasswordRules && password?.invalid">
+          <p id="requiredPass" *ngIf="password?.hasError('required')" class="requiredPass ml-5">Required</p>
+          <p class="minLenghtPass ml-5" *ngIf="password?.hasError('minlength')">Min 8</p>
+          <p class="maxLenghtPass ml-5" *ngIf="password?.hasError('maxlength')">Max 16</p>
+        </div>
       </div>
-      <p class="orP">Or</p>
-      <button class="loginButton bg-blue-500 w-40 h-10 rounded-md cursor-pointer mb-10" routerLink="/login">Login</button>
-    </div>
-  </section>
-  <section class="imageSection">
-    <div class="flex w-120 h-120 imageDiv bg-red-200 rounded-r-lg"></div>
-  </section>
-</main>
+      <div class="confirmPassDiv">
+        <label for="confirmPassword" class="">Confirm your Password</label>
+        <input (focusin)="showConfirmPassRules=true" (focusout)="showConfirmPassRules=false" id="confirmPassword" type="password" class="confirmPasswordInput flex justify-center w-70 h-10 bg-white pl-2 rounded-md outline-none" placeholder="Confirm password" formControlName="confirmPassword">
+        <div class="validatorsDiv flex bg-sky-400 w-70 h-15 absolute flex-col justify-center rounded-b-lg" *ngIf="showConfirmPassRules && (confirmPassword?.invalid || signUpForm.hasError('passwordMisMatch'))">
+          <p id="requiredPass" *ngIf="confirmPassword?.hasError('required')" class="requiredPass ml-5">Required</p>
+          <p class="equalPass ml-5" *ngIf="signUpForm.hasError('passwordMisMatch')">Password must be equal</p>
+        </div>
+      </div>
+      <button type="submit" class="signUpButton bg-blue-500 w-40 h-10 mt-7 rounded-md cursor-pointer place-self-center">Sign Up</button>
+    </form>
+  </div>
+  <p class="haveAccount mb-10 mt-5">Already have an account? <a class="text-red-500" routerLink="/login">Sign in</a></p>
+</div>
